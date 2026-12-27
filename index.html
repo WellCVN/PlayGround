@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Kiếm Hiệp Truyền Kỳ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="seal">劍</span><div><b>KIẾM HIỆP</b><small>TRUYỀN KỲ</small></div></div>
+      <div class="player"><div class="avatar">☯</div><div><strong id="name">Vô Danh</strong><small>Cấp <span id="level">1</span> • <span id="realm">Luyện Khí</span></small></div></div>
+      <div class="top-actions"><button id="saveBtn" class="icon-btn" title="Lưu game">▣</button><button id="soundBtn" class="icon-btn" title="Âm thanh">♪</button></div>
+    </header>
+
+    <main>
+      <aside class="left-panel panel">
+        <div class="section-title"><span>NHÂN VẬT</span></div>
+        <div class="portrait"><div class="halo"></div><div class="hero">侍</div></div>
+        <div class="stats">
+          <div><span>HP</span><b id="hpText">120/120</b></div><div class="bar hp"><i id="hpBar"></i></div>
+          <div><span>Nội lực</span><b id="mpText">60/60</b></div><div class="bar mp"><i id="mpBar"></i></div>
+          <div><span>EXP</span><b id="expText">0/100</b></div><div class="bar exp"><i id="expBar"></i></div>
+        </div>
+        <div class="attr-grid">
+          <div><span>⚔</span><small>Công</small><b id="atk">18</b></div>
+          <div><span>🛡</span><small>Phòng</small><b id="def">8</b></div>
+          <div><span>✦</span><small>Thần tốc</small><b id="spd">12</b></div>
+        </div>
+        <div class="currency"><span>💰 <b id="gold">500</b></span><span>💎 <b id="gems">20</b></span></div>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="location-bar"><div><span class="pin">◆</span><b id="locationName">Thiên Sơn Cổ Động</b></div><div class="weather">☁ Sương sớm</div></div>
+        <canvas id="gameCanvas" width="720" height="430"></canvas>
+        <div id="combatLog" class="combat-log">Chào mừng kiếm khách! Hãy chọn nhiệm vụ để bắt đầu.</div>
+        <div class="battle-actions">
+          <button id="attackBtn" class="skill-btn"><span class="skill-icon sword">⚔</span><div><b>TUYỆT CHIÊU</b><small>Kim Đỉnh Kiếm</small></div></button>
+          <button id="healBtn" class="skill-btn"><span class="skill-icon lotus">✿</span><div><b>HỒI NỘI LỰC</b><small>Tụ khí & hồi máu</small></div></button>
+          <button id="fleeBtn" class="skill-btn"><span class="skill-icon flee">↩</span><div><b>THOÁT TRẬN</b><small>Rút lui an toàn</small></div></button>
+        </div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="tabs"><button class="tab active" data-tab="quests">NHIỆM VỤ</button><button class="tab" data-tab="bag">TÚI ĐỒ</button></div>
+        <div id="quests" class="tab-content active">
+          <div class="quest-head"><span>NHIỆM VỤ HẰNG NGÀY</span><b id="questCount">0/3</b></div>
+          <div id="questList"></div>
+        </div>
+        <div id="bag" class="tab-content">
+          <div class="bag-head"><span>TRANG BỊ</span><b>LV.<span id="bagLevel">1</span></b></div>
+          <div id="equipmentList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="map"><span>山</span><b>BẢN ĐỒ</b></button>
+      <button class="nav-item" data-nav="forge"><span>鍛</span><b>CHẾ TẠO</b></button>
+      <button class="nav-item" data-nav="sect"><span>門</span><b>MÔN PHÁI</b></button>
+      <button class="nav-item" data-nav="ascend"><span>仙</span><b>THĂNG TIẾN</b></button>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="modalClose" class="modal-close">×</button><div id="modalBody"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
